@@ -1,6 +1,6 @@
 # 2LEIC06T2
 
-This a project of an app that connects volunteers and volunteering associations. Beatriz Ferreira (up202205612@fe.up.pt), Daniel Basílio (up201806838@fe.up.pt), Frederica Pereira (up202108167@fe.up.pt), João Cordeiro (up202205682@fe.up.pt) for ES 2023/2024.
+This project consists of an app that connects volunteers and volunteering associations. Beatriz Ferreira (up202205612@fe.up.pt), Daniel Basílio (up201806838@fe.up.pt), Frederica Pereira (up202108167@fe.up.pt), João Cordeiro (up202205682@fe.up.pt) for ES 2023/2024.
 
 ## Vision
 
