@@ -24,9 +24,13 @@ Please contact us!
 Thank you!
 
 Beatriz Ferreira (up202205612@fe.up.pt)
+
 Daniel Basílio (up201806838@fe.up.pt)
+
 Frederica Pereira (up202108167@fe.up.pt)
+
 João Cordeiro (up202205682@fe.up.pt)
+
 for ES 2023/2024.
 
 ---
@@ -53,7 +57,15 @@ Our goal is to provide a platform that seamlessly connects organizations offerin
 ## Requirements
 
 ### Domain model
-[!Domain Model](Domain Model.png)
+[!Domain Model](DomainModel.png)
+
+**Organization** represents the organizations that will be able to sign up for the app, as well as the information relevant for the regular operations of the app.
+
+**User** refers to regular individuals who will be able to use the app in order to apply to volunteering opportunities.
+
+**Opportunity** is related to the volunteering activities offered or promoted by one or multiple organizations. It contains all the information an applicant should know so they can decide if it's a correct fit for them.
+
+**Application** represents the necessary step that links opportunities and users. Ideally we would like for an application in our app to be written in the style of a motivational letter or an answer to a question chosen by the Organization.
 
 ## Architecture and Design
 
