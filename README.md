@@ -57,7 +57,7 @@ Our goal is to provide a platform that seamlessly connects organizations offerin
 ## Requirements
 
 ### Domain model
-[!Domain Model](DomainModel.png)
+![Domain Model](DomainModel.png)
 
 **Organization** represents the organizations that will be able to sign up for the app, as well as the information relevant for the regular operations of the app.
 
