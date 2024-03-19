@@ -2,7 +2,7 @@
 
 Welcome to the documentation pages of the _[HelpHive]_!
 
-You can find here details about _[HelpHive]_, from a high-level vision to low-level implementation decisions, a kind of Software Development Report, organized by type of activities: 
+Here you can find details about _[HelpHive]_, from a high-level vision to low-level implementation decisions, a kind of Software Development Report, organized by types of activities: 
 
 * [Business modeling](#Business-Modelling) 
   * [Product Vision](#Product-Vision)
