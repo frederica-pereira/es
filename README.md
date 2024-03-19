@@ -73,7 +73,7 @@ Our goal is to provide a platform that seamlessly connects organizations offerin
 
 ### Physical architecture
 
-![Physical Architecture](images/PhysArch.pngPhysArch.png)
+![Physical Architecture](images/PhysArch.png)
 
 Due to the simplicity of our app, the high-level physical structure of the software system only includes the **Firebase Server** which will house the app's database and the **User's mobile phone** which will be used to access the app.
 
