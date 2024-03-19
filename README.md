@@ -9,7 +9,6 @@ Here you can find details about _[HelpHive]_, from a high-level vision to low-le
   * [Features and Assumptions](#Features-and-Assumptions)
   * [Elevator Pitch](#Elevator-pitch)
 * [Requirements](#Requirements)
-  * [User stories](#User-stories)
   * [Domain model](#Domain-model)
 * [Architecture and Design](#Architecture-And-Design)
   * [Logical architecture](#Logical-Architecture)
