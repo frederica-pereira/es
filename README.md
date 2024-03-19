@@ -53,7 +53,7 @@ Our goal is to provide a platform that seamlessly connects organizations offerin
 ## Requirements
 
 ### Domain model
-
+[!Domain Model](Domain Model.png)
 
 ## Architecture and Design
 
