@@ -57,7 +57,7 @@ Our goal is to provide a platform that seamlessly connects organizations offerin
 ## Requirements
 
 ### Domain model
-![Domain Model](DomainModel.png)
+![Domain Model](images/DomainModel.png)
 
 **Organization** represents the organizations that will be able to sign up for the app, as well as the information relevant for the regular operations of the app.
 
@@ -73,7 +73,7 @@ Our goal is to provide a platform that seamlessly connects organizations offerin
 
 ### Physical architecture
 
-![Physical Architecture](PhysArch.png)
+![Physical Architecture](images/PhysArch.pngPhysArch.png)
 
 Due to the simplicity of our app, the high-level physical structure of the software system only includes the **Firebase Server** which will house the app's database and the **User's mobile phone** which will be used to access the app.
 
