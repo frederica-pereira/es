@@ -1,4 +1,4 @@
-package com.example.help_hive
+package com.example.src
 
 import io.flutter.embedding.android.FlutterActivity
 

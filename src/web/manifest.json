@@ -1,6 +1,6 @@
 {
-    "name": "help_hive",
-    "short_name": "help_hive",
+    "name": "src",
+    "short_name": "src",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
