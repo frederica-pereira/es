@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "650693818491",
+    "project_id": "helphive-7354a",
+    "storage_bucket": "helphive-7354a.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:650693818491:android:ec531607f13b2b74480ade",
+        "android_client_info": {
+          "package_name": "com.example.help_hive"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAhblHesINNHNYeghl2l49Tx2AmdDSGzM8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
