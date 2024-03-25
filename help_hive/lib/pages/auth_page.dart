@@ -3,10 +3,10 @@ import 'package:firebase_auth/firebase_auth.dart';
 import '../services/auth.dart';
 import '../constants.dart';
 import '../widgets/loading.dart';
+import '../widgets/action_button.dart';
 
 class AuthPage extends StatefulWidget {
   const AuthPage({super.key});
-
   @override
   State<AuthPage> createState() => _AuthPageState();
 }
@@ -22,32 +22,44 @@ class _AuthPageState extends State<AuthPage> {
 
   Future<void> signInWithEmailAndPassword() async {
     try {
+      setState(() {
+        loading = true;
+      });
       await Auth().signInWithEmailAndPassword(
           email: _emailTextController.text ,
           password: _passwordTextController.text
       );
-    } on FirebaseAuthException catch (e) {
+    } on Exception catch (e) {
       setState(() {
-        errorMessage = e.message;
+        errorMessage = e.toString();
         loading = false;
       });
-
     }
+    setState(() {
+      errorMessage = 'Email or password is incorrect';
+      loading = false;
+    });
   }
 
   Future<void> createUserWithEmailAndPassword() async {
     try {
+      setState(() {
+        loading = true;
+      });
       await Auth().createUserWithEmailAndPassword(
           email: _emailTextController.text,
           password: _passwordTextController.text
       );
     } on FirebaseAuthException catch (e) {
       setState(() {
-        errorMessage = "e.message";
+        errorMessage = e.toString();
         loading = false;
       });
-
     }
+    setState(() {
+      errorMessage = 'Email is invalid';
+      loading = false;
+    });
   }
 
   Widget _logo() {
@@ -65,9 +77,10 @@ class _AuthPageState extends State<AuthPage> {
               Text(
                   isLogin ? 'Sign in' : 'Register',
                   style: TextStyle(
-                    fontSize: 30,
+                    fontSize: 26,
                     fontWeight: FontWeight.bold,
                     color: textColor,
+                    fontFamily: 'Open Sans',
                   )
               ),
             ]
@@ -112,11 +125,9 @@ class _AuthPageState extends State<AuthPage> {
         ),
         suffixIcon: IconButton(
           icon: Icon(
-            // Change the icon based on whether the password is currently obscured
             isPasswordObscured ? Icons.visibility : Icons.visibility_off,
           ),
           onPressed: () {
-            // Change the value of _isPasswordObscured when the button is pressed
             setState(() {
               isPasswordObscured = !isPasswordObscured;
             });
@@ -126,43 +137,16 @@ class _AuthPageState extends State<AuthPage> {
     );
   }
 
-
   Widget _errorMessage() {
-    return Text(errorMessage == '' ? '' : '${errorMessage}');
-  }
-
-  Widget _submitButton() {
     return Container(
-      width: double.infinity,
-      child: ElevatedButton(
-        style: ElevatedButton.styleFrom(
-            backgroundColor: primaryColor,
-            shadowColor: primaryColor,
-            elevation: 5,
-            padding: EdgeInsets.symmetric(vertical: 15),
-            shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8)
-            ),
-        ),
-        onPressed: () {
-          setState(() {
-            loading = true;
-          });
-          if (isLogin) {
-            signInWithEmailAndPassword();
-          } else {
-            createUserWithEmailAndPassword();
-          }
-        },
+        alignment: Alignment.center,
         child: Text(
-            isLogin ? 'Sign In' : 'Sign Up',
-            style: TextStyle(
-              color: Colors.white,
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
-            )
-        ),
-      ),
+          errorMessage == '' ? '' : '${errorMessage}',
+          style: TextStyle(
+            color: primaryColor,
+            fontSize: 16,
+          ),
+        )
     );
   }
 
@@ -184,6 +168,7 @@ class _AuthPageState extends State<AuthPage> {
       onPressed: () {
         setState(() {
           isLogin = !isLogin;
+          errorMessage = '';
         });
       },
       child: Text(
@@ -203,9 +188,9 @@ class _AuthPageState extends State<AuthPage> {
       body: Container(
         height: double.infinity,
         width: double.infinity,
-        padding: const EdgeInsets.fromLTRB(45, 20, 45, 20),
         child: Center(
           child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(45, 20, 45, 20),
             reverse: true,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
@@ -216,9 +201,13 @@ class _AuthPageState extends State<AuthPage> {
                 SizedBox(height: 10),
                 _entryField("Email", _emailTextController),
                 _passwordEntryField("Password", _passwordTextController),
+                SizedBox(height: 30),
+                ActionButton(
+                    text: isLogin ? 'Sign In' : 'Sign Up',
+                    onPressed: isLogin ? signInWithEmailAndPassword : createUserWithEmailAndPassword
+                ),
                 SizedBox(height: 20),
                 _errorMessage(),
-                _submitButton(),
                 SizedBox(height: 20),
                 isLogin ? Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,

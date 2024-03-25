@@ -1,13 +1,16 @@
+import 'package:help_hive/pages/home_page.dart';
 import 'package:help_hive/services/auth.dart';
 import 'package:help_hive/pages/auth_page.dart';
-import 'package:help_hive/pages/home_page.dart';
+import 'package:help_hive/pages/test_page.dart';
 import 'package:flutter/material.dart';
 
-class WidgetTree extends StatefulWidget {
-  const WidgetTree({super.key});
+class WidgetTree extends StatelessWidget {
+  WidgetTree({super.key});
 
   @override
-  State<WidgetTree> createState() => _WidgetTreeState();
+  Widget build(BuildContext context) {
+    return _streamBuilder();
+  }
 }
 
 Widget _streamBuilder(){
@@ -21,11 +24,4 @@ Widget _streamBuilder(){
       }
     },
   );
-}
-
-class _WidgetTreeState extends State<WidgetTree> {
-  @override
-  Widget build(BuildContext context) {
-    return _streamBuilder();
-  }
 }

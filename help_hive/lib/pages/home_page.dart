@@ -1,59 +1,54 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:help_hive/constants.dart';
+import '../widgets/action_button.dart';
 import '../services/auth.dart';
+import '../widgets/drawer.dart';
 
 class HomePage extends StatelessWidget {
-  HomePage({super.key});
+  const HomePage({super.key});
 
-  final User? user = Auth().currentUser;
-
-  Future<void> signOut() async {
-    await Auth().signOut();
-  }
-
-  Widget _title() {
-    return const Text("Hello again");
-  }
-
-  Widget _userUid() {
-    return Column(
-        children: <Widget>[
-          Text(user?.email ?? "User email"),
-          SizedBox(height: 10),
-          Text('The user\' s uid: ${user?.uid}'),
-          SizedBox(height: 10),
-        ]
-    );
-  }
-
-  Widget _signOutButton(){
-    return ElevatedButton(
-        onPressed: signOut,
-        child: const Text("Sign out"),
+  Widget _text(String text) {
+    return Text(
+        text,
+      style: TextStyle(
+        fontSize: 20,
+        fontWeight: FontWeight.bold,
+        color: textColor,
+        decoration: TextDecoration.none,
+        fontFamily: 'Open Sans',
+      )
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return  Scaffold(
       appBar: AppBar(
-        title: _title(),
+        title: Text('Home Page'),
+        backgroundColor: Colors.white,
+          iconTheme: IconThemeData(color: primaryColor),
       ),
+      drawer: MenuDrawer(),
       body: Container(
-        height: double.infinity,
-        width: double.infinity,
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            _userUid(),
-            _signOutButton()
-          ],
+        color: Colors.white,
+        child: Center(
+          child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(45, 20, 45, 20),
+              reverse: true,
+              child: Column(
+                children: [
+                  _text("Hello from here"),
+                  SizedBox(height: 5),
+                  _text(Auth().currentUser!.email ?? "User email"),
+                  SizedBox(height: 5),
+                  _text('Your user\' s uid is ${Auth().currentUser!.uid}'),
+                  SizedBox(height: 20),
+                  ActionButton(text: 'Sign Out', onPressed: Auth().signOut),
+                ]
+            ),
+          ),
         ),
       ),
     );
   }
 }
-
-

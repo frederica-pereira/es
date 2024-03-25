@@ -10,18 +10,15 @@ Future<void> main() async {
     await Firebase.initializeApp(
       options: DefaultFirebaseOptions.currentPlatform,
     );
-    runApp(const App());
+    runApp(App());
   } catch (e) {
     print('Error initializing Firebase: $e');
   }
 }
 
-/*void main() {
-  runApp(const App());
-}*/
-
 class App extends StatelessWidget {
-  const App({super.key});
+
+  App({super.key});
 
   @override
   Widget build(BuildContext context) {
