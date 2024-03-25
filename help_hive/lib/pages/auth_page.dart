@@ -139,10 +139,10 @@ class _AuthPageState extends State<AuthPage> {
             backgroundColor: primaryColor,
             shadowColor: primaryColor,
             elevation: 5,
-            padding: EdgeInsets.symmetric(horizontal: 100, vertical: 15),
+            padding: EdgeInsets.symmetric(vertical: 15),
             shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(8)
-            )
+            ),
         ),
         onPressed: () {
           setState(() {
