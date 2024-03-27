@@ -63,7 +63,7 @@ As a user I want to be able to create an account so that applying to opportuniti
 ### User interface mock-up
 
 ##### Screen where the user can make the registration and choose the 'I am a volunteer!' box
-![register](images/register.png)
+![register](images/SignUp.png)
 
 ### Acceptance tests
 ```Gherkin
@@ -82,7 +82,7 @@ As an organization, I want to create an account to facilitate the process of pos
 ### User interface mock-up
 
 ##### Screen where the organization can make the registration and choose the 'I am looking for volunteers!' box
-![register](images/register.png)
+![register](images/SignUp.png)
 
 ### Acceptance tests
 ```Gherkin
@@ -99,7 +99,7 @@ Feature: Organization Account Management
 As a user I want to able to see all volunteer opportunities so that I can find the one that I'm most interested in.
 
 ### User interface mock-up
-![feed](images/feed.png)
+![feed](images/LandingPage.png)
 
 ### Acceptance tests
 ```Gherkin
@@ -115,6 +115,7 @@ Feature: Viewing Volunteer Opportunities
 As an organization I want to post volunteering opportunities so that I can connect with individuals who are willing to help.
 
 ### User interface mock-up
+![new activity](images/RegisterActivity.png)
 
 ### Acceptance tests
 ```Gherkin
