@@ -131,6 +131,7 @@ Feature: Posting Volunteering Opportunities
 As an organization I want to be able to see applications so that I can decide who I want to contact to help.
 
 ### User interface mock-up
+![applications](images/ProfileView as an Organization.png)
 
 ### Acceptance tests
 ```Gherkin
