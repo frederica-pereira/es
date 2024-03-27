@@ -98,7 +98,7 @@ Feature: Organization Account Management
 ### Story #3
 As a user I want to able to see all volunteer opportunities so that I can find the one that I'm most interested in.
 
-### User interface muck-up
+### User interface mock-up
 ![feed](images/feed.png)
 
 ### Acceptance tests
@@ -127,7 +127,19 @@ Feature: Posting Volunteering Opportunities
 ```
 
 ### Story #5
+As an organization I want to be able to see applications so that I can decide who I want to contact to help.
 
+### User interface mock-up
+
+### Acceptance tests
+```Gherkin
+Feature: Viewing Applications
+
+  Scenario: Viewing Applications for a Volunteering Opportunity
+    Given the organization is logged in to the platform
+    When the organization navigates to the applications section for a volunteering opportunity
+    Then the organization should see a list of submitted applications for that opportunity
+```
 
 ### Domain model
 ![Domain Model](images/DomainModel.png)
