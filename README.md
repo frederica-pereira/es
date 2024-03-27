@@ -2,14 +2,13 @@
 
 Welcome to the documentation pages of the _[HelpHive]_!
 
-You can find here details about _[HelpHive]_, from a high-level vision to low-level implementation decisions, a kind of Software Development Report, organized by type of activities: 
+Here you can find details about _[HelpHive]_, from a high-level vision to low-level implementation decisions, a kind of Software Development Report, organized by types of activities: 
 
 * [Business modeling](#Business-Modelling) 
   * [Product Vision](#Product-Vision)
   * [Features and Assumptions](#Features-and-Assumptions)
   * [Elevator Pitch](#Elevator-pitch)
 * [Requirements](#Requirements)
-  * [User stories](#User-stories)
   * [Domain model](#Domain-model)
 * [Architecture and Design](#Architecture-And-Design)
   * [Logical architecture](#Logical-Architecture)
@@ -22,7 +21,7 @@ Contributions are expected to be made exclusively by the initial team, but we ma
 Please contact us!
 
 Thank you!
-
+dart
 Beatriz Ferreira (up202205612@fe.up.pt)
 
 Daniel Basílio (up201806838@fe.up.pt)
@@ -57,7 +56,7 @@ Our goal is to provide a platform that seamlessly connects organizations offerin
 ## Requirements
 
 ### Domain model
-![Domain Model](DomainModel.png)
+![Domain Model](images/DomainModel.png)
 
 **Organization** represents the organizations that will be able to sign up for the app, as well as the information relevant for the regular operations of the app.
 
@@ -72,6 +71,10 @@ Our goal is to provide a platform that seamlessly connects organizations offerin
 ### Logical architecture
 
 ### Physical architecture
+
+![Physical Architecture](images/PhysArch.png)
+
+Due to the simplicity of our app, the high-level physical structure of the software system only includes the **Firebase Server** which will house the app's database and the **User's mobile phone** which will be used to access the app.
 
 
 ### Vertical prototype
