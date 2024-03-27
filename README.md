@@ -98,7 +98,7 @@ Feature: Organization Account Management
 ### Story #3
 As a user I want to able to see all volunteer opportunities so that I can find the one that I'm most interested in.
 
-###User interface muck-up
+### User interface muck-up
 ![feed](images/feed.png)
 
 ### Acceptance tests
