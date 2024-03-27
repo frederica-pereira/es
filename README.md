@@ -55,6 +55,80 @@ Our goal is to provide a platform that seamlessly connects organizations offerin
 
 ## Requirements
 
+## User Stories
+
+### Story #1
+As a user I want to be able to create an account so that applying to opportunities is easier.
+
+### User interface mock-up
+
+##### Screen where the user can make the registration and choose the 'I am a volunteer!' box
+![register](images/register.png)
+
+### Acceptance tests
+```Gherkin
+Feature: User Account Management
+
+  Scenario: Creating an Account
+    Given the user is on the registration page
+    When the user fills out the registration form with valid information
+    And submits the form
+    Then the user's account should be created successfully
+```
+
+### Story #2
+As an organization, I want to create an account to facilitate the process of posting opportunities.
+
+### User interface mock-up
+
+##### Screen where the organization can make the registration and choose the 'I am looking for volunteers!' box
+![register](images/register.png)
+
+### Acceptance tests
+```Gherkin
+Feature: Organization Account Management
+
+  Scenario: Creating an Account
+    Given the organization is on the registration page
+    When the organization fills out the registration form with valid information
+    And submits the form
+    Then the organization's account should be created successfully
+```
+
+### Story #3
+As a user I want to able to see all volunteer opportunities so that I can find the one that I'm most interested in.
+
+###User interface muck-up
+![feed](images/feed.png)
+
+### Acceptance tests
+```Gherkin
+Feature: Viewing Volunteer Opportunities
+
+  Scenario: Viewing All Volunteer Opportunities
+    Given the user is logged in to the platform
+    When the user navigates to the 'Find Your Cause' section
+    Then the user should see a list of all available volunteering opportunities
+```
+
+### Story #4
+As an organization I want to post volunteering opportunities so that I can connect with individuals who are willing to help.
+
+### User interface mock-up
+
+### Acceptance tests
+```Gherkin
+Feature: Posting Volunteering Opportunities
+
+  Scenario: Posting a Volunteering Opportunity
+    Given the organization is logged in to the platform
+    When the organization posts a new volunteering opportunity
+    Then the opportunity should be visible on the platform for users to view
+```
+
+### Story #5
+
+
 ### Domain model
 ![Domain Model](images/DomainModel.png)
 
