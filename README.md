@@ -158,6 +158,12 @@ Feature: Viewing Applications
 
 ### Logical architecture
 
+![Logical Architecture](images/LogArch.png)
+
+- **Pages** :
+- **Widgets** :
+- **Services**:
+
 ### Physical architecture
 
 ![Physical Architecture](images/PhysArch.png)
