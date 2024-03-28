@@ -21,7 +21,7 @@ Contributions are expected to be made exclusively by the initial team, but we ma
 Please contact us!
 
 Thank you!
-dart
+
 Beatriz Ferreira (up202205612@fe.up.pt)
 
 Daniel Basílio (up201806838@fe.up.pt)
