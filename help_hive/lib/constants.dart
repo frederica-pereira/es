@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-const String appName = 'Flutter E-commerce';
+const String appName = 'Help Hive';
 const Color primaryColor = Color(0xfff85f6a);
 const Color secondaryColor = Color(0xFFC57D00);
 const Color lightGreen = Color(0xffdfedd6);
