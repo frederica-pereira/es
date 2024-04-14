@@ -14,7 +14,7 @@ class WidgetTree extends StatelessWidget {
 
 Widget _streamBuilder(){
   return StreamBuilder(
-    stream: Auth().authStateChanges,
+    stream: AuthService().authStateChanges,
     builder: (context, snapshot) {
       if (snapshot.hasData){
         return HomePage();

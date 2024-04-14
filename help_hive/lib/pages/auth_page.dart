@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:help_hive/widgets/selection_buttons.dart';
 import '../services/auth.dart';
 import '../constants.dart';
 import '../widgets/loading.dart';
@@ -16,16 +17,19 @@ class _AuthPageState extends State<AuthPage> {
   bool isLogin = true;
   bool loading = false;
   bool isPasswordObscured = true;
+  bool isVolunteer = true;
 
+  final TextEditingController _nameTextController = TextEditingController();
   final TextEditingController _emailTextController = TextEditingController();
   final TextEditingController _passwordTextController = TextEditingController();
+  final TextEditingController _confirmPasswordTextController = TextEditingController();
 
-  Future<void> signInWithEmailAndPassword() async {
+  Future<void> signInOnPressed() async {
     try {
       setState(() {
         loading = true;
       });
-      await Auth().signInWithEmailAndPassword(
+      await AuthService().signIn(
           email: _emailTextController.text ,
           password: _passwordTextController.text
       );
@@ -34,6 +38,11 @@ class _AuthPageState extends State<AuthPage> {
         errorMessage = e.toString();
         loading = false;
       });
+    } finally {
+      setState(() {
+        loading = false;
+        errorMessage = 'Problems with server connection';
+      });
     }
     setState(() {
       errorMessage = 'Email or password is incorrect';
@@ -41,19 +50,33 @@ class _AuthPageState extends State<AuthPage> {
     });
   }
 
-  Future<void> createUserWithEmailAndPassword() async {
+  Future<void> RegisterOnPressed() async {
+    if (_passwordTextController.text != _confirmPasswordTextController.text) {
+      setState(() {
+        errorMessage = 'Passwords do not match';
+      });
+      return;
+    }
     try {
       setState(() {
         loading = true;
       });
-      await Auth().createUserWithEmailAndPassword(
+      await AuthService().createUser(
           email: _emailTextController.text,
-          password: _passwordTextController.text
+          password: _passwordTextController.text,
+          name: _nameTextController.text,
+          isVolunteer: isVolunteer,
       );
     } on FirebaseAuthException catch (e) {
       setState(() {
         errorMessage = e.toString();
         loading = false;
+      });
+    }
+    finally {
+      setState(() {
+        loading = false;
+        errorMessage = 'Problems with server connection';
       });
     }
     setState(() {
@@ -75,7 +98,7 @@ class _AuthPageState extends State<AuthPage> {
         child:Wrap(
             children:[
               Text(
-                  isLogin ? 'Sign in' : 'Register',
+                  isLogin ? 'Sign in' : 'Sign up',
                   style: TextStyle(
                     fontSize: 26,
                     fontWeight: FontWeight.bold,
@@ -184,7 +207,6 @@ class _AuthPageState extends State<AuthPage> {
   @override
   Widget build(BuildContext context) {
     return loading ? Loading() : Scaffold(
-      appBar: null,
       body: Container(
         height: double.infinity,
         width: double.infinity,
@@ -194,21 +216,36 @@ class _AuthPageState extends State<AuthPage> {
             reverse: true,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
-              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                _logo(),
+                SizedBox(height: 20),
+                isLogin ? _logo() : SizedBox(height: 0),
                 _title(),
-                SizedBox(height: 10),
+                SizedBox(height: 5),
+                isLogin ? SizedBox(height: 0,) : _entryField("Name", _nameTextController),
                 _entryField("Email", _emailTextController),
-                _passwordEntryField("Password", _passwordTextController),
-                SizedBox(height: 30),
+                _passwordEntryField(
+                    "Password",
+                    _passwordTextController
+                ),
+                isLogin ? SizedBox(height: 0,) : _passwordEntryField(
+                    "Confirm Password",
+                    _confirmPasswordTextController
+                ),
+                isLogin ? SizedBox(height: 15) : SizedBox(height: 50),
+                isLogin ? SizedBox(height: 0,) : SelectionButtons(
+                    option1: "I am a volunteer",
+                    option2: "I am looking for volunteers",
+                    booleanVal: isVolunteer
+                ),
+                isLogin ? SizedBox(height: 15) : SizedBox(height: 40),
                 ActionButton(
                     text: isLogin ? 'Sign In' : 'Sign Up',
-                    onPressed: isLogin ? signInWithEmailAndPassword : createUserWithEmailAndPassword
+                    onPressed: isLogin ? signInOnPressed : RegisterOnPressed
                 ),
-                SizedBox(height: 20),
+                SizedBox(height: 15),
                 _errorMessage(),
-                SizedBox(height: 20),
+                SizedBox(height: 5),
                 isLogin ? Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
