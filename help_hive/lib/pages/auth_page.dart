@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:help_hive/widgets/selection_buttons.dart';
+import 'package:help_hive/widgets/selection_button.dart';
 import '../services/auth.dart';
 import '../constants.dart';
 import '../widgets/loading.dart';
@@ -83,6 +83,22 @@ class _AuthPageState extends State<AuthPage> {
       errorMessage = 'Email is invalid';
       loading = false;
     });
+  }
+
+  void volunteerOptionPressed() {
+    if (!isVolunteer) {
+      setState(() {
+        isVolunteer = true;
+      });
+    }
+  }
+
+  void organizationOptionPressed() {
+    if (isVolunteer) {
+      setState(() {
+        isVolunteer = false;
+      });
+    }
   }
 
   Widget _logo() {
@@ -233,10 +249,21 @@ class _AuthPageState extends State<AuthPage> {
                     _confirmPasswordTextController
                 ),
                 isLogin ? SizedBox(height: 15) : SizedBox(height: 50),
-                isLogin ? SizedBox(height: 0,) : SelectionButtons(
-                    option1: "I am a volunteer",
-                    option2: "I am looking for volunteers",
-                    booleanVal: isVolunteer
+                isLogin ? SizedBox(height: 0,) : Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    SelectionButton(
+                        text: 'I am a volunteer',
+                        onPressed: volunteerOptionPressed,
+                        isSelected: isVolunteer,
+                    ),
+                    SizedBox(width: 10),
+                    SelectionButton(
+                        text: 'I am looking for volunteers',
+                        onPressed: organizationOptionPressed,
+                        isSelected: !isVolunteer,
+                    ),
+                  ],
                 ),
                 isLogin ? SizedBox(height: 15) : SizedBox(height: 40),
                 ActionButton(
