@@ -1,7 +1,6 @@
 import 'package:help_hive/pages/home_page.dart';
 import 'package:help_hive/services/auth.dart';
 import 'package:help_hive/pages/auth_page.dart';
-import 'package:help_hive/pages/test_page.dart';
 import 'package:flutter/material.dart';
 
 class WidgetTree extends StatelessWidget {
@@ -15,7 +14,7 @@ class WidgetTree extends StatelessWidget {
 
 Widget _streamBuilder(){
   return StreamBuilder(
-    stream: Auth().authStateChanges,
+    stream: AuthService().authStateChanges,
     builder: (context, snapshot) {
       if (snapshot.hasData){
         return HomePage();
