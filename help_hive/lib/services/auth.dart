@@ -1,12 +1,16 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
-class Auth {
+import '../model/user_data.dart';
+import 'database.dart';
+
+class AuthService {
   final FirebaseAuth _auth = FirebaseAuth.instance;
   User? get currentUser => _auth.currentUser;
   Stream<User?> get authStateChanges => _auth.authStateChanges();
   static User? user = null;
 
-  Future<void> signInWithEmailAndPassword({
+  Future<void> signIn({
     required String email,
     required String password
   }) async {
@@ -21,9 +25,11 @@ class Auth {
     }
   }
 
-  Future<void> createUserWithEmailAndPassword({
+  Future<void> createUser({
     required String email,
-    required String password
+    required String password,
+    required String name,
+    required bool isVolunteer,
   }) async {
     try {
       await _auth.createUserWithEmailAndPassword(
@@ -31,6 +37,8 @@ class Auth {
         password: password
       );
       user = _auth.currentUser;
+
+      await DatabaseService(uid: user!.uid).updateUserData(email, name, isVolunteer ? 'volunteer' : 'organization');
     } on FirebaseAuthException {
       throw Exception('Email is invalid');
     }
@@ -40,4 +48,16 @@ class Auth {
     await _auth.signOut();
     user = null;
   }
+
+  Future<UserData> loadUserData() async {
+    DocumentSnapshot<Object?> snapshot = await DatabaseService(uid: AuthService().currentUser!.uid).getUserData();
+    Map<String, dynamic> data = snapshot.data() as Map<String, dynamic>;
+    return UserData(
+      email: data['email'] as String,
+      name: data['name'] as String,
+      account_type: data['account_type'] as String,
+      uid: AuthService().currentUser!.uid,
+    );
+  }
+
 }
