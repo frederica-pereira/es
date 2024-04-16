@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:help_hive/constants.dart';
 import '../model/user_data.dart';
-import '../widgets/action_button.dart';
 import '../services/auth.dart';
 import '../widgets/drawer.dart';
 
@@ -21,13 +20,14 @@ class _HomePageState extends State<HomePage> {
     _userDataFuture = AuthService().loadUserData();
   }
 
-  Widget _text(String text) {
+  Widget _text(String text, [TextAlign textAlign_ = TextAlign.center, double size = 20, FontWeight fw = FontWeight.normal, Color col_ = textColor]) {
     return Text(
       text,
+      textAlign: textAlign_,
       style: TextStyle(
-        fontSize: 20,
-        fontWeight: FontWeight.bold,
-        color: textColor,
+        fontSize: size,
+        fontWeight: fw,
+        color: col_,
         decoration: TextDecoration.none,
         fontFamily: 'Open Sans',
       ),
@@ -45,39 +45,35 @@ class _HomePageState extends State<HomePage> {
       drawer: MenuDrawer(),
       body: Container(
         color: Colors.white,
-        child: Center(
-          child: Column(
-            children: [
-              FutureBuilder<UserData>(
-                future: _userDataFuture,
-                builder: (context, snapshot) {
-                  if (snapshot.connectionState == ConnectionState.waiting) {
-                    return CircularProgressIndicator();
-                  } else if (snapshot.hasError) {
-                    return Text('Error: ${snapshot.error}');
-                  } else {
-                    UserData userData = snapshot.data!;
-                    return SingleChildScrollView(
-                      padding: const EdgeInsets.fromLTRB(45, 20, 45, 20),
-                      reverse: true,
-                      child: Column(
-                        children: [
-                          _text("Hello from there"),
-                          SizedBox(height: 5),
-                          _text(userData.email),
-                          SizedBox(height: 5),
-                          _text('uid: ${userData.uid}'),
-                          _text('name: ${userData.name}'),
-                          _text('account_type: ${userData.account_type}'),
-                          SizedBox(height: 20),
-                        ],
-                      ),
-                    );
-                  }
-                },
-              ),
-            ],
-          ),
+        padding: EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+        // Adjust padding as needed
+        child: FutureBuilder<UserData>(
+          future: _userDataFuture,
+          builder: (context, snapshot) {
+            if (snapshot.connectionState == ConnectionState.waiting) {
+              return Center(
+                child: CircularProgressIndicator(),
+              );
+            } else if (snapshot.hasError) {
+              return Center(
+                child: Text('Error: ${snapshot.error}'),
+              );
+            } else {
+              return SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    //header
+                    _text("Find Your Cause", TextAlign.left, 30, FontWeight.w600),
+                    SizedBox(height: 20),
+                    Image.asset(
+                      "assets/volunteers.jpg",
+                    )
+                  ],
+                ),
+              );
+            }
+          },
         ),
       ),
     );
