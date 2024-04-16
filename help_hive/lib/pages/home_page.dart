@@ -62,7 +62,7 @@ class _HomePageState extends State<HomePage> {
                       reverse: true,
                       child: Column(
                         children: [
-                          _text("Hello from here"),
+                          _text("Hello from there"),
                           SizedBox(height: 5),
                           _text(userData.email),
                           SizedBox(height: 5),
@@ -76,7 +76,6 @@ class _HomePageState extends State<HomePage> {
                   }
                 },
               ),
-              ActionButton(text: 'Sign Out', onPressed: AuthService().signOut),
             ],
           ),
         ),
