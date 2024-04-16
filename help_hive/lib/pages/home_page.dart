@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:help_hive/constants.dart';
+import 'package:help_hive/widgets/opportunity_button.dart';
 import '../model/user_data.dart';
 import '../services/auth.dart';
 import '../widgets/drawer.dart';
@@ -68,7 +69,8 @@ class _HomePageState extends State<HomePage> {
                     SizedBox(height: 20),
                     Image.asset(
                       "assets/volunteers.jpg",
-                    )
+                    ),
+
                   ],
                 ),
               );
