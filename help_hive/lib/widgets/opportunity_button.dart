@@ -9,15 +9,15 @@ class OpportunityButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      width: 125,
-      height: 35,
+      width: 90,
+      height: 25,
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(
           backgroundColor: darkGreen,
           shadowColor: darkGreen,
           elevation: 5,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(5),
           ),
           padding: EdgeInsets.zero, // Remove internal padding
         ),
@@ -29,7 +29,7 @@ class OpportunityButton extends StatelessWidget {
             text,
             style: TextStyle(
               color: Colors.white,
-              fontSize: 16,
+              fontSize: 12,
               fontWeight: FontWeight.bold,
             ),
           ),
