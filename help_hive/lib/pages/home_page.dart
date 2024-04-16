@@ -71,7 +71,7 @@ class _HomePageState extends State<HomePage> {
                       "assets/volunteers.jpg",
                     ),
                     OpportunityContainer(
-                        title: "TestOpportunity",
+                        title: "Test Opportunity",
                         dateTimeStart: DateTime(2024, 2, 24, 20),
                         dateTimeEnd: DateTime(2024,2,24,21),
                         location: "Porto, Portugal",
