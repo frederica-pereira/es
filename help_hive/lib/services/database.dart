@@ -1,11 +1,14 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
+import '../model/opportunity_data.dart';
+
 class DatabaseService {
 
   final String uid;
   DatabaseService({required this.uid});
 
   final CollectionReference users = FirebaseFirestore.instance.collection('user_data');
+  final CollectionReference opportunities = FirebaseFirestore.instance.collection('opportunities');
 
   Future updateUserData(String email, String name, String account_type) async {
     try {
@@ -28,4 +31,26 @@ class DatabaseService {
       rethrow;
     }
   }
+
+  Future<List<OpportunityData>> getOpportunitiesData() async {
+    try {
+      QuerySnapshot querySnapshot = await opportunities.get();
+      return querySnapshot.docs.map((doc) {
+        return OpportunityData(
+          // op_id: doc.id,
+          title: doc['title'],
+          // org_id: doc['org_id'],
+          description: doc['description'],
+          // tags: List<String>.from(doc['tags']),
+          startDate: (doc['dateStartTime'] as Timestamp).toDate(),
+          endDate: (doc['dateEndTime'] as Timestamp).toDate(),
+          location: doc['location'],
+        );
+      }).toList();
+    } catch (e) {
+      print('Failed to get opportunities data: $e');
+      rethrow;
+    }
+  }
+  
 }
