@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
-import '../constants.dart';
+
+import '../services/auth.dart';
+import 'action_button.dart';
 
 class MenuDrawer extends StatelessWidget {
   const MenuDrawer({super.key});
@@ -34,6 +36,7 @@ class MenuDrawer extends StatelessWidget {
               // ...
             },
           ),
+          ActionButton(text: 'Sign Out', onPressed: AuthService().signOut)
         ],
       ),
     );
