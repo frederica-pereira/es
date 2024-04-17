@@ -17,11 +17,13 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   Future<UserData>? _userDataFuture;
+  Future<List<OpportunityData>>? _opportunitiesDataFuture;
 
   @override
   void initState() {
     super.initState();
     _userDataFuture = AuthService().loadUserData();
+    _opportunitiesDataFuture = DatabaseService(uid: 'none').getOpportunitiesData();
   }
 
   Widget _text(String text, [TextAlign textAlign_ = TextAlign.center, double size = 20, FontWeight fw = FontWeight.normal, Color col_ = textColor]) {
@@ -62,14 +64,14 @@ class _HomePageState extends State<HomePage> {
         // Adjust padding as needed
         child: FutureBuilder<UserData>(
           future: _userDataFuture,
-          builder: (context, snapshot) {
-            if (snapshot.connectionState == ConnectionState.waiting) {
+          builder: (context, snapshot1) {
+            if (snapshot1.connectionState == ConnectionState.waiting) {
               return Center(
                 child: Loading(),
               );
-            } else if (snapshot.hasError) {
+            } else if (snapshot1.hasError) {
               return Center(
-                child: Text('Error: ${snapshot.error}'),
+                child: Text('Error: ${snapshot1.error}'),
               );
             } else {
               return SingleChildScrollView(
@@ -77,7 +79,7 @@ class _HomePageState extends State<HomePage> {
                   color: Colors.white,
                   padding: EdgeInsets.symmetric(horizontal: 20, vertical: 20),
                   child: FutureBuilder<List<OpportunityData>>(
-                    future: DatabaseService(uid: 'none').getOpportunitiesData(),
+                    future: _opportunitiesDataFuture,
                     builder: (context, snapshot) {
                       if (snapshot.connectionState == ConnectionState.waiting) {
                         return Center(
