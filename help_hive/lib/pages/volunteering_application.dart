@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:help_hive/services/database.dart';
 import 'package:help_hive/widgets/action_button.dart';
+import 'package:help_hive/widgets/entry_field.dart';
 import '../widgets/loading.dart';
 
 class VolunteeringApplication extends StatelessWidget {
-  VolunteeringApplication({Key? key}) : super(key: key);
+  final String op_id;
+  VolunteeringApplication({super.key, required String this.op_id});
   bool loading = false;
 
   @override
@@ -29,7 +32,15 @@ class VolunteeringApplication extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.center,
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text("volunteering application"),
+                Text("op_id: " + op_id),
+                Text("Volunteering Application Form"),
+                EntryField(Name, controller)
+                ActionButton(
+                  text: "Submit",
+                  onPressed: () {
+                    DatabaseService(uid: 'none').updateApplications(op_id, );
+                  },
+                ),
               ],
             ),
           ),

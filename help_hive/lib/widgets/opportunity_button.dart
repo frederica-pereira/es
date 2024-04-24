@@ -4,8 +4,8 @@ import '../constants.dart';
 
 class OpportunityButton extends StatelessWidget {
   final String text;
-
-  OpportunityButton({this.text = "Apply Now", void Function()? onPressed});
+  final String op_id;
+  OpportunityButton({this.text = "Apply Now", required this.op_id});
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +25,7 @@ class OpportunityButton extends StatelessWidget {
         onPressed: () {
           Navigator.push(
             context,
-            MaterialPageRoute(builder: (context) => VolunteeringApplication()),
+            MaterialPageRoute(builder: (context) => VolunteeringApplication(op_id: op_id)),
           );
         },
         child: Center(

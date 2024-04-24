@@ -40,16 +40,6 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
-  Widget opportunityDataToContainer(OpportunityData op) {
-    return OpportunityContainer(
-      title: op.title,
-      dateTimeStart: op.getStartTime(),
-      dateTimeEnd: op.getEndTime(),
-      location: op.getLocation(),
-      description: op.getDescription(),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -102,6 +92,7 @@ class _HomePageState extends State<HomePage> {
                               SizedBox(height: 10),
                             ] + snapshot.data!.map((opportunity) {
                               return OpportunityContainer(
+                                op_id: opportunity.op_id,
                                 title: opportunity.title,
                                 dateTimeStart: opportunity.startDate,
                                 dateTimeEnd: opportunity.endDate,

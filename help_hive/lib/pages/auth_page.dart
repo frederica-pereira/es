@@ -3,6 +3,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:help_hive/widgets/selection_button.dart';
 import '../services/auth.dart';
 import '../constants.dart';
+import '../widgets/entry_field.dart';
 import '../widgets/loading.dart';
 import '../widgets/action_button.dart';
 
@@ -127,25 +128,6 @@ class _AuthPageState extends State<AuthPage> {
     );
   }
 
-  Widget _entryField(
-    String title,
-    TextEditingController controller,
-  ) {
-    return TextField(
-      controller: controller,
-      decoration: InputDecoration(
-        labelText: title,
-        labelStyle: TextStyle(
-          color: primaryColor,
-          fontWeight: FontWeight.bold,
-        ),
-        enabledBorder: UnderlineInputBorder(
-          borderSide: BorderSide(color: Colors.grey),
-        ),
-      ),
-    );
-  }
-
   Widget _passwordEntryField(
       String title,
       TextEditingController controller,
@@ -238,8 +220,8 @@ class _AuthPageState extends State<AuthPage> {
                 isLogin ? _logo() : SizedBox(height: 0),
                 _title(),
                 SizedBox(height: 5),
-                isLogin ? SizedBox(height: 0,) : _entryField("Name", _nameTextController),
-                _entryField("Email", _emailTextController),
+                isLogin ? SizedBox(height: 0,) : EntryField("Name", _nameTextController),
+                EntryField("Email", _emailTextController),
                 _passwordEntryField(
                     "Password",
                     _passwordTextController
