@@ -37,7 +37,7 @@ class DatabaseService {
       QuerySnapshot querySnapshot = await opportunities.get();
       return querySnapshot.docs.map((doc) {
         return OpportunityData(
-          // op_id: doc.id,
+          op_id: doc.id,
           title: doc['title'],
           // org_id: doc['org_id'],
           description: doc['description'],

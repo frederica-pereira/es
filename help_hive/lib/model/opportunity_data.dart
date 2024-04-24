@@ -1,5 +1,5 @@
 class OpportunityData{
-  // String op_id;
+  String op_id;
   String title;
   // String org_id;
   String description;
@@ -9,7 +9,7 @@ class OpportunityData{
   String location;
 
   OpportunityData({
-    // required this.op_id,
+    required this.op_id,
     required this.title,
     // required this.org_id,
     required this.description,
@@ -19,9 +19,9 @@ class OpportunityData{
     required this.location,
   });
 
-  // String getOpId(){
-  //   return op_id;
-  // }
+  String getOpId(){
+    return op_id;
+  }
 
   String getTitle(){
     return title;

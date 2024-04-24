@@ -1,9 +1,23 @@
+import 'package:flutter/material.dart';
+import 'package:help_hive/widgets/action_button.dart';
+import '../widgets/loading.dart';
+
 class VolunteeringApplication extends StatelessWidget {
-  const VolunteeringApplication({Key? key}) : super(key: key);
+  VolunteeringApplication({Key? key}) : super(key: key);
+  bool loading = false;
 
   @override
   Widget build(BuildContext context) {
     return loading ? Loading() : Scaffold(
+      appBar: AppBar(
+        title: Text('Volunteering Application'),
+        backgroundColor: Colors.white,
+        iconTheme: IconThemeData(color: Colors.black),
+        leading: IconButton(
+          icon: Icon(Icons.arrow_back),
+          onPressed: () => Navigator.pop(context),
+        ),
+      ),
       body: Container(
         height: double.infinity,
         width: double.infinity,
@@ -14,23 +28,8 @@ class VolunteeringApplication extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [],
-                ),
-                isLogin ? SizedBox(height: 15) : SizedBox(height: 40),
-                ActionButton(
-                    text: isLogin ? 'Sign In' : 'Sign Up',
-                    onPressed: isLogin ? signInOnPressed : RegisterOnPressed
-                ),
-                SizedBox(height: 15),
-                _errorMessage(),
-                SizedBox(height: 5),
-                isLogin ? Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    _forgotPasswordButton(),
-                    _changeIsLoginButton()
-                  ]
-                ) : _changeIsLoginButton(),
+              children: [
+                Text("volunteering application"),
               ],
             ),
           ),

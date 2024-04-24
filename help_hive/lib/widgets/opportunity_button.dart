@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:help_hive/pages/volunteering_application.dart';
 import '../constants.dart';
 
 class OpportunityButton extends StatelessWidget {
   final String text;
 
-  OpportunityButton({this.text = "Apply Now"});
+  OpportunityButton({this.text = "Apply Now", void Function()? onPressed});
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +23,7 @@ class OpportunityButton extends StatelessWidget {
           padding: EdgeInsets.zero, // Remove internal padding
         ),
         onPressed: () {
-          // Add onPressed logic here
+          VolunteeringApplication();
         },
         child: Center(
           child: Text(
