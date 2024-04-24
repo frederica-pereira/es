@@ -26,7 +26,8 @@ class DatabaseService {
 
   Future updateApplications(String op_id, String name, int age, String skills, String motivation) async {
     try {
-      return await applications.doc(op_id).set({
+      return await applications.add({
+        'op_id': '/opportunities/' + op_id,
         'name': name,
         'age': age,
         'skills': skills,
