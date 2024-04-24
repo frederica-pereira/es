@@ -23,7 +23,10 @@ class OpportunityButton extends StatelessWidget {
           padding: EdgeInsets.zero, // Remove internal padding
         ),
         onPressed: () {
-          VolunteeringApplication();
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => VolunteeringApplication()),
+          );
         },
         child: Center(
           child: Text(
