@@ -1,28 +1,66 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:help_hive/services/database.dart';
 import 'package:help_hive/widgets/action_button.dart';
 import 'package:help_hive/widgets/entry_field.dart';
 import '../widgets/loading.dart';
+import '../constants.dart';
 
-class VolunteeringApplication extends StatelessWidget {
+class VolunteeringApplication extends StatefulWidget {
   final String op_id;
   VolunteeringApplication({super.key, required String this.op_id});
+
+  @override
+  State<VolunteeringApplication> createState() => _VolunteeringApplicationState();
+}
+
+class _VolunteeringApplicationState extends State<VolunteeringApplication> {
   bool loading = false;
 
   // TextEditingController
   final TextEditingController _nameTextController = TextEditingController();
-  int selectedAge = 25;
+
+  final TextEditingController _ageTextController = TextEditingController();
+
   final TextEditingController _skillTextController = TextEditingController();
+
   final TextEditingController _motivationTextController = TextEditingController();
+
+  Widget _text(String text, [TextAlign textAlign_ = TextAlign.center, double size = 20, FontWeight fw = FontWeight.normal, Color col_ = textColor]) {
+    return Text(
+      text,
+      textAlign: textAlign_,
+      style: TextStyle(
+        fontSize: size,
+        fontWeight: fw,
+        color: col_,
+        decoration: TextDecoration.none,
+        fontFamily: 'Open Sans',
+      ),
+    );
+  }
+
+  void _showSuccessDialog() {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text("Success"),
+        content: Text("Application posted successfully!"),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: Text("OK"),
+          ),
+        ],
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     return loading ? Loading() : Scaffold(
       appBar: AppBar(
-        title: Text('Volunteering Application'),
         backgroundColor: Colors.white,
-        iconTheme: IconThemeData(color: Colors.black),
+        iconTheme: IconThemeData(color: primaryColor),
         leading: IconButton(
           icon: Icon(Icons.arrow_back),
           onPressed: () => Navigator.pop(context),
@@ -33,55 +71,92 @@ class VolunteeringApplication extends StatelessWidget {
         width: double.infinity,
         child: Center(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(45, 20, 45, 20),
+            padding: const EdgeInsets.fromLTRB(45, 0, 45, 20),
             reverse: true,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text("op_id: " + op_id),
-                Text("Volunteering Application Form"),
+                _text("Volunteer Opportunity Registration", TextAlign.left, 30, FontWeight.w600),
                 EntryField("Name", _nameTextController),
-                CupertinoPicker(
-                  onSelectedItemChanged: (int value) {
-                    this.selectedAge = value;
-                  },
-                  itemExtent: 32.0,
-                  children: List<Widget>.generate(83, (int index) {
-                    return Text('${index + 18}');
-                  }),
-                ),
-                TextFormField(
+                SizedBox(height: 20),
+                TextField(
                   decoration: InputDecoration(
-                    labelText: 'Email',
-                    labelStyle: TextStyle(
-                      color: Colors.black,
-                    ),
-                    focusedBorder: UnderlineInputBorder(
-                      borderSide: BorderSide(
-                        color: Colors.black,
-                      ),
+                    labelText: 'Age',
+                    labelStyle: TextStyle(fontSize: 18, color: primaryColor, fontWeight: FontWeight.bold),
+                    enabledBorder: UnderlineInputBorder(
+                      borderSide: BorderSide(color: Colors.grey),
                     ),
                   ),
+                  controller: _ageTextController,
+                  keyboardType: TextInputType.number,
                 ),
+                SizedBox(height: 20),
+                TextFormField(
+                  controller: _skillTextController,
+                  decoration: InputDecoration(
+                    labelText: 'Skills and Qualifications',
+                    labelStyle: TextStyle(fontSize: 18, color: primaryColor, fontWeight: FontWeight.bold),
+                    enabledBorder: UnderlineInputBorder(
+                      borderSide: BorderSide(color: Colors.grey),
+                    ),
+                  ),
+                  maxLines: null,
+                  keyboardType: TextInputType.multiline,
+                ),
+                SizedBox(height: 20),
+                TextFormField(
+                  controller: _motivationTextController,
+                  decoration: InputDecoration(
+                    labelText: 'Motivation for this project',
+                    labelStyle: TextStyle(fontSize: 18, color: primaryColor, fontWeight: FontWeight.bold),
+                    enabledBorder: UnderlineInputBorder(
+                      borderSide: BorderSide(color: Colors.grey),
+                    ),
+                  ),
+                  maxLines: null,
+                  keyboardType: TextInputType.multiline,
+                ),
+                SizedBox(height: 50),
                 ActionButton(
                   text: "Submit",
                   onPressed: () async {
                     try {
+                      if (_nameTextController.text.isEmpty || _ageTextController.text.isEmpty || _skillTextController.text.isEmpty || _motivationTextController.text.isEmpty) {
+                        showDialog(
+                          context: context,
+                          builder: (context) => AlertDialog(
+                            title: Text("Empty Fields"),
+                            content: Text("Please fill in all the fields."),
+                            actions: [
+                              TextButton(
+                                onPressed: () => Navigator.pop(context),
+                                child: Text("OK"),
+                              ),
+                            ],
+                          ),
+                        );
+                        return;
+                      }
+                      setState(() {
+                        loading = true;
+                      });
                       await DatabaseService(uid: 'none').updateApplications(
-                        op_id,
+                        widget.op_id,
                         _nameTextController.text,
-                        selectedAge,
+                        int.parse(_ageTextController.text),
                         _skillTextController.text,
                         _motivationTextController.text
                       );
                       Navigator.pop(context);
+                      _showSuccessDialog();
                     } catch (e) {
                       print(e);
                     } finally {
-
+                      setState(() {
+                        loading = false;
+                      });
                     }
-
                   },
                 ),
               ],
