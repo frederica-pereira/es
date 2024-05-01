@@ -4,6 +4,7 @@ import '../constants.dart';
 import 'opportunity_button.dart';
 
 class OpportunityContainer extends StatelessWidget {
+  final String op_id;
   final String title;
   final DateTime dateTimeStart;
   final DateTime dateTimeEnd;
@@ -11,6 +12,7 @@ class OpportunityContainer extends StatelessWidget {
   final String description;
 
   OpportunityContainer({
+    required this.op_id,
     required this.title,
     required this.dateTimeStart,
     required this.dateTimeEnd,
@@ -70,7 +72,7 @@ class OpportunityContainer extends StatelessWidget {
           Positioned(
             top: 0,
             right: 0,
-            child: OpportunityButton(), // Add OpportunityButton widget
+            child: OpportunityButton(op_id: op_id), // Add OpportunityButton widget
           ),
         ],
       ),

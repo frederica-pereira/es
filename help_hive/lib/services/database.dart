@@ -8,6 +8,7 @@ class DatabaseService {
   DatabaseService({required this.uid});
 
   final CollectionReference users = FirebaseFirestore.instance.collection('user_data');
+  final CollectionReference applications = FirebaseFirestore.instance.collection('applications');
   final CollectionReference opportunities = FirebaseFirestore.instance.collection('opportunities');
 
   Future updateUserData(String email, String name, String account_type) async {
@@ -19,6 +20,21 @@ class DatabaseService {
       });
     } catch (e) {
       print('Failed to update user data: $e');
+      rethrow;
+    }
+  }
+
+  Future updateApplications(String op_id, String name, int age, String skills, String motivation) async {
+    try {
+      return await applications.add({
+        'op_id': '/opportunities/' + op_id,
+        'name': name,
+        'age': age,
+        'skills': skills,
+        'motivation': motivation,
+      });
+    } catch (e) {
+      print('Failed to update applications: $e');
       rethrow;
     }
   }
@@ -37,7 +53,7 @@ class DatabaseService {
       QuerySnapshot querySnapshot = await opportunities.get();
       return querySnapshot.docs.map((doc) {
         return OpportunityData(
-          // op_id: doc.id,
+          op_id: doc.id,
           title: doc['title'],
           // org_id: doc['org_id'],
           description: doc['description'],
