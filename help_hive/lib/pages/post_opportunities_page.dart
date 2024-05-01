@@ -174,6 +174,8 @@ class _PostOpportunitiesPageState extends State<PostOpportunitiesPage> {
 
                     try {
                       await _postOpportunity();
+                      _showSuccessDialog();
+                      _resetForm();
                       setState(() {
                         _submitted = false;
                       });
@@ -211,6 +213,33 @@ class _PostOpportunitiesPageState extends State<PostOpportunitiesPage> {
       'title': _nameController.text,
       'description': _descriptionController.text,
       'location': _locationController.text,
+    });
+  }
+
+  void _showSuccessDialog() {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text("Success"),
+        content: Text("Activity posted successfully!"),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: Text("OK"),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _resetForm() {
+    _nameController.clear();
+    _locationController.clear();
+    _descriptionController.clear();
+    setState(() {
+      _startDate = DateTime.now();
+      _endDate = DateTime.now();
+      _submitted = false;
     });
   }
 
