@@ -7,6 +7,7 @@ import '../services/database.dart';
 import '../widgets/drawer.dart';
 import '../model/opportunity_data.dart';
 import '../widgets/loading.dart';
+import 'post_opportunities_page.dart';
 
 class HomePage extends StatefulWidget {
   HomePage({Key? key}) : super(key: key);
@@ -47,6 +48,26 @@ class _HomePageState extends State<HomePage> {
         title: Text('Home Page'),
         backgroundColor: Colors.white,
         iconTheme: IconThemeData(color: primaryColor),
+        actions: <Widget>[
+          FutureBuilder<UserData>(
+            future: _userDataFuture,
+            builder: (context, snapshot) {
+              if (snapshot.hasData) {
+                return snapshot.data!.getAccountType() == 'organization' ? IconButton(
+                  icon: Icon(Icons.add, color: Theme.of(context).primaryColor),
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) => PostOpportunitiesPage()),
+                    );
+                  },
+                ) : Container();
+              } else {
+                return Container();
+              }
+            },
+          ),
+        ],
       ),
       drawer: MenuDrawer(),
       body: Container(
