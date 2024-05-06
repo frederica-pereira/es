@@ -71,7 +71,7 @@ class _VolunteeringApplicationState extends State<VolunteeringApplication> {
         width: double.infinity,
         child: Center(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(45, 0, 45, 20),
+            padding: EdgeInsets.symmetric(horizontal: 20, vertical: 20),
             reverse: true,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
