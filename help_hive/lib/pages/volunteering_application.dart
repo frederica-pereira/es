@@ -72,10 +72,8 @@ class _VolunteeringApplicationState extends State<VolunteeringApplication> {
         child: Center(
           child: SingleChildScrollView(
             padding: EdgeInsets.symmetric(horizontal: 20, vertical: 20),
-            reverse: true,
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 _text("Volunteer Opportunity Registration", TextAlign.left, 30, FontWeight.w600),
                 EntryField("Name", _nameTextController),
