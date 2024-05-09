@@ -69,7 +69,20 @@ class _HomePageState extends State<HomePage> {
           ),
         ],
       ),
-      drawer: MenuDrawer(),
+      drawer: FutureBuilder<UserData>(
+        future: _userDataFuture,
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return Drawer(child: Center(child: Loading()));
+          } else if (snapshot.hasError) {
+            return Drawer(child: Center(child: Text('Error: ${snapshot.error}')));
+          } else {
+            return snapshot.data != null
+                ? MenuDrawer(userData: snapshot.data!)
+                : Drawer(child: Center(child: Text('No user data available')));
+          }
+        },
+      ),
       body: Container(
         color: Colors.white,
         // Adjust padding as needed

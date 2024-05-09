@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 
+import '../model/user_data.dart';
 import '../services/auth.dart';
 import 'action_button.dart';
 
 class MenuDrawer extends StatelessWidget {
-  const MenuDrawer({super.key});
+  final UserData userData;
+
+  MenuDrawer({Key? key, required this.userData}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -16,17 +19,16 @@ class MenuDrawer extends StatelessWidget {
         // Important: Remove any padding from the ListView.
         padding: EdgeInsets.zero,
         children: [
-          const DrawerHeader(
+          DrawerHeader(
             decoration: BoxDecoration(
               color: Colors.white,
             ),
-            child: Text('Drawer Header'),
+            child: Text("User: " + userData.getName()),
           ),
           ListTile(
-            title: const Text('Item 1'),
+            title: const Text('Delete Account'),
             onTap: () {
-              // Update the state of the app.
-              // ...
+
             },
           ),
           ListTile(
