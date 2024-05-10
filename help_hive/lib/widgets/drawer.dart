@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../model/user_data.dart';
-import '../pages/delete_volunteer.dart';
+import '../pages/delete_user.dart';
 import '../services/auth.dart';
 import 'action_button.dart';
 
@@ -30,9 +30,17 @@ class MenuDrawer extends StatelessWidget {
             title: const Text('Delete Account'),
             onTap: () {
               if (userData.getAccountType() == 'volunteer') {
-                Navigator.push(context, MaterialPageRoute(builder: (context) => DeleteVolunteer()));
+                Navigator.push(context,
+                    MaterialPageRoute(
+                        builder: (context) => DeleteUser(isVolunteer: true)
+                    )
+                );
               } else if (userData.getAccountType() == 'organization') {
-                // Navigator.push(context, DeleteOrganization());
+                Navigator.push(context,
+                    MaterialPageRoute(
+                        builder: (context) => DeleteUser(isVolunteer: false)
+                    )
+                );
               }
             },
           ),

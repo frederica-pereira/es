@@ -2,23 +2,25 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:help_hive/constants.dart';
 import 'package:help_hive/services/auth.dart';
+import 'package:help_hive/services/database.dart';
 import 'package:help_hive/widgets/entry_field.dart';
 
+import '../model/user_data.dart';
 import '../widgets/action_button.dart';
 import '../widgets/loading.dart';
 
-class DeleteVolunteer extends StatefulWidget {
-  DeleteVolunteer({super.key});
+class DeleteUser extends StatefulWidget {
+  final bool isVolunteer;
+  DeleteUser({required this.isVolunteer});
 
   @override
-  State<DeleteVolunteer> createState() => _DeleteVolunteerState();
+  State<DeleteUser> createState() => _DeleteUserState();
 }
 
-class _DeleteVolunteerState extends State<DeleteVolunteer> {
+class _DeleteUserState extends State<DeleteUser> {
   bool loading = false;
 
   final TextEditingController _nameTextController = TextEditingController();
-
   final TextEditingController _emailTextController = TextEditingController();
 
   void _showSuccessDialog() {
@@ -56,13 +58,13 @@ class _DeleteVolunteerState extends State<DeleteVolunteer> {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Text(
-                'Delete Volunteer Account',
+                widget.isVolunteer ? 'Delete Volunteer Account' : 'Delete Organization Account',
                 style: TextStyle(
                   fontSize: 24,
                 ),
               ),
               SizedBox(height: 20),
-              EntryField("Name", _nameTextController),
+              EntryField(widget.isVolunteer ? "Name" : "Company Name", _nameTextController),
               SizedBox(height: 20),
               EntryField("Email", _emailTextController),
               SizedBox(height: 70),
@@ -89,6 +91,24 @@ class _DeleteVolunteerState extends State<DeleteVolunteer> {
                     setState(() {
                       loading = true;
                     });
+
+                    UserData currentUserData = await AuthService().loadUserData();
+                    if (_nameTextController.text != currentUserData.getName() || _emailTextController.text != currentUserData.getEmail()) {
+                      showDialog(
+                        context: context,
+                        builder: (context) => AlertDialog(
+                          title: Text("Incorrect Information"),
+                          content: Text("The name or email you entered is incorrect."),
+                          actions: [
+                            TextButton(
+                              onPressed: () => Navigator.pop(context),
+                              child: Text("OK"),
+                            ),
+                          ],
+                        ),
+                      );
+                      return;
+                    }
 
                     AuthService().deleteUser();
                     Navigator.pop(context);
