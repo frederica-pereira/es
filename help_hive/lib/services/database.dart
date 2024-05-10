@@ -55,7 +55,7 @@ class DatabaseService {
         return OpportunityData(
           op_id: doc.id,
           title: doc['title'],
-          // org_id: doc['org_id'],
+          org_id: doc['org_id'],
           description: doc['description'],
           // tags: List<String>.from(doc['tags']),
           startDate: (doc['dateStartTime'] as Timestamp).toDate(),
