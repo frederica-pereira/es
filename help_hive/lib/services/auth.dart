@@ -60,4 +60,21 @@ class AuthService {
     );
   }
 
+  Future<void> deleteUser() async {
+    try {
+      User? user = FirebaseAuth.instance.currentUser;
+      if (user != null) {
+        await DatabaseService(uid: user.uid).deleteUserData();
+        await user.delete();
+      } else {
+        print('No user is currently authenticated.');
+      }
+    } on FirebaseAuthException catch (e) {
+      print('Failed to delete user: ${e.code} - ${e.message}');
+    } catch (e) {
+      print('An unexpected error occurred: $e');
+    }
+  }
+
+
 }

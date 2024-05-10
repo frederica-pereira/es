@@ -68,5 +68,9 @@ class DatabaseService {
       rethrow;
     }
   }
+
+  Future<void> deleteUserData() async {
+    return FirebaseFirestore.instance.collection('user_data').doc(uid).delete();
+  }
   
 }
