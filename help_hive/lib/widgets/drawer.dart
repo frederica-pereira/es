@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
 
+import '../model/user_data.dart';
+import '../pages/delete_volunteer.dart';
 import '../services/auth.dart';
 import 'action_button.dart';
 
 class MenuDrawer extends StatelessWidget {
-  const MenuDrawer({super.key});
+  final UserData userData;
+
+  MenuDrawer({Key? key, required this.userData}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -12,6 +16,31 @@ class MenuDrawer extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
+          DrawerHeader(
+            decoration: BoxDecoration(
+              color: Colors.white,
+            ),
+            child: Text("User: " + userData.getName()),
+          ),
+          ListTile(
+            title: const Text('Delete Account'),
+            onTap: () {
+              if (userData.getAccountType() == 'volunteer') {
+                Navigator.push(context, MaterialPageRoute(builder: (context) => DeleteVolunteer()));
+              } else if (userData.getAccountType() == 'organization') {
+                // Navigator.push(context, DeleteOrganization());
+              }
+            },
+          ),
+          ListTile(
+            title: const Text('Item 2'),
+            onTap: () {
+              // Update the state of the app.
+              // ...
+            },
+          ),
+          ActionButton(text: 'Sign Out', onPressed: AuthService().signOut)
+
           Expanded(
             child: ListView(
               padding: EdgeInsets.zero,
@@ -51,6 +80,7 @@ class MenuDrawer extends StatelessWidget {
                 ],
               )
           )
+
         ],
       ),
     );
