@@ -66,6 +66,7 @@ class AuthService {
       if (user != null) {
         await DatabaseService(uid: user.uid).deleteUserData();
         await user.delete();
+        await deleteOrganizationData(user.uid);
       } else {
         print('No user is currently authenticated.');
       }
@@ -75,6 +76,27 @@ class AuthService {
       print('An unexpected error occurred: $e');
     }
   }
+
+  Future<void> deleteOrganizationData(uid) async {
+    CollectionReference opportunities = FirebaseFirestore.instance.collection('opportunities');
+    CollectionReference applications = FirebaseFirestore.instance.collection('applications');
+
+    Query activitiesQuery = opportunities.where('org_id', isEqualTo: uid);
+
+    QuerySnapshot activitiesSnapshot = await activitiesQuery.get();
+
+    for (DocumentSnapshot doc in activitiesSnapshot.docs) {
+      Query applicationsQuery = applications.where('op_id', isEqualTo: "/opportunities/" + doc.id);
+      QuerySnapshot applicationsSnapshot = await applicationsQuery.get();
+      for (DocumentSnapshot doc in applicationsSnapshot.docs) {
+        await doc.reference.delete();
+      }
+      await doc.reference.delete();
+    }
+
+
+  }
+
 
 
 }

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:help_hive/constants.dart';
+import 'package:help_hive/services/auth.dart';
+import '../model/user_data.dart';
 import '../widgets/drawer.dart';
 import '../widgets/action_button.dart';
 import '../widgets/date_time_picker.dart';
@@ -210,7 +212,9 @@ class _PostOpportunitiesPageState extends State<PostOpportunitiesPage> {
   }
 
   Future<void> _postOpportunity() async {
+    UserData userData = await AuthService().loadUserData();
     await _firestore.collection('opportunities').add({
+      'org_id': userData.getUid(),
       'dateEndTime': _endDate,
       'dateStartTime': _startDate,
       'title': _nameController.text,
