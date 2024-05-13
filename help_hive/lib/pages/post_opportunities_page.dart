@@ -28,12 +28,15 @@ class _PostOpportunitiesPageState extends State<PostOpportunitiesPage> {
       appBar: AppBar(
         backgroundColor: Colors.white,
         iconTheme: IconThemeData(color: primaryColor),
+        leading: IconButton(
+          icon: Icon(Icons.arrow_back),
+          onPressed: () => Navigator.pop(context),
+        ),
       ),
-      drawer: MenuDrawer(),
       body: Container(
         color: Colors.white,
-        padding: EdgeInsets.symmetric(horizontal: 20, vertical: 20),
         child: SingleChildScrollView(
+          padding: EdgeInsets.symmetric(horizontal: 20, vertical: 20),
           child: Form(
             key: _formKey,
             autovalidateMode: AutovalidateMode.always,
