@@ -16,39 +16,6 @@ class MenuDrawer extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          DrawerHeader(
-            decoration: BoxDecoration(
-              color: Colors.white,
-            ),
-            child: Text("User: " + userData.getName()),
-          ),
-          ListTile(
-            title: const Text('Delete Account'),
-            onTap: () {
-              if (userData.getAccountType() == 'volunteer') {
-                Navigator.push(context,
-                    MaterialPageRoute(
-                        builder: (context) => DeleteUser(isVolunteer: true)
-                    )
-                );
-              } else if (userData.getAccountType() == 'organization') {
-                Navigator.push(context,
-                    MaterialPageRoute(
-                        builder: (context) => DeleteUser(isVolunteer: false)
-                    )
-                );
-              }
-            },
-          ),
-          ListTile(
-            title: const Text('Item 2'),
-            onTap: () {
-              // Update the state of the app.
-              // ...
-            },
-          ),
-          ActionButton(text: 'Sign Out', onPressed: AuthService().signOut)
-
           Expanded(
             child: ListView(
               padding: EdgeInsets.zero,
