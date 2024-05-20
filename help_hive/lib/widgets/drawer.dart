@@ -4,6 +4,7 @@ import '../model/user_data.dart';
 import '../pages/delete_user.dart';
 import '../services/auth.dart';
 import 'action_button.dart';
+import '../pages/see_applications_org.dart';
 
 class MenuDrawer extends StatelessWidget {
   final UserData userData;
@@ -44,8 +45,10 @@ class MenuDrawer extends StatelessWidget {
                   ListTile(
                     title: const Text('View Applications'),
                     onTap: () {
-                      // Navigate to the applications view.
-                      // ...
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (context) => SeeApplicationsOrgPage()),
+                      );
                     },
                   ),
               ],
