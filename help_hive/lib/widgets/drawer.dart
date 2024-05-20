@@ -20,42 +20,49 @@ class MenuDrawer extends StatelessWidget {
             child: ListView(
               padding: EdgeInsets.zero,
               children: [
-                const DrawerHeader(
-                  decoration: BoxDecoration(
-                    color: Colors.white,
+                Container(
+                  padding: EdgeInsets.all(16),
+                  color: Colors.white,
+                  child: Text(
+                    'Welcome, ${userData.name}',
+                    style: TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
-                  child: Text('Drawer Header'),
+                  height: 120,
                 ),
-                ListTile(
-                  title: const Text('Item 1'),
-                  onTap: () {
-                    // Update the state of the app.
-                    // ...
-                  },
-                ),
-                ListTile(
-                  title: const Text('Item 2'),
-                  onTap: () {
-                    // Update the state of the app.
-                    // ...
-                  },
-                ),
+                if (userData.getAccountType() == 'volunteer')
+                  ListTile(
+                    title: const Text('View Applications'),
+                    onTap: () {
+                      // Update the state of the app.
+                      // ...
+                    },
+                  ),
+                if (userData.getAccountType() == 'organization')
+                  ListTile(
+                    title: const Text('View Applications'),
+                    onTap: () {
+                      // Navigate to the applications view.
+                      // ...
+                    },
+                  ),
               ],
             ),
           ),
           Container(
-              padding: EdgeInsets.all(20),
-              child: Column(
-                children: [
-                  ActionButton(
-                      text: 'Sign Out',
-                      onPressed: AuthService().signOut
-                  ),
-                  SizedBox(height: 20)
-                ],
-              )
-          )
-
+            padding: EdgeInsets.all(20),
+            child: Column(
+              children: [
+                ActionButton(
+                  text: 'Sign Out',
+                  onPressed: AuthService().signOut,
+                ),
+                SizedBox(height: 20),
+              ],
+            ),
+          ),
         ],
       ),
     );

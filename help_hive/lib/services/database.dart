@@ -24,7 +24,7 @@ class DatabaseService {
     }
   }
 
-  Future updateApplications(String op_id, String name, int age, String skills, String motivation) async {
+  Future updateApplications(String op_id, String name, int age, String skills, String motivation, {bool accepted = false}) async {
     try {
       return await applications.add({
         'op_id': '/opportunities/' + op_id,
@@ -32,6 +32,7 @@ class DatabaseService {
         'age': age,
         'skills': skills,
         'motivation': motivation,
+        'accepted': accepted,
       });
     } catch (e) {
       print('Failed to update applications: $e');
