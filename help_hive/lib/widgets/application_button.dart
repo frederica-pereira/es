@@ -40,7 +40,7 @@ class _ApplicationButtonState extends State<ApplicationButton> {
     if (widget.userType == 'organization') {
       if (_isAccepted) {
         buttonText = "Accepted Application";
-        buttonColor = Colors.grey;
+        buttonColor = darkGreen;
       } else {
         buttonText = "Accept Application";
         buttonColor = primaryColor;
