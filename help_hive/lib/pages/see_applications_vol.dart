@@ -24,13 +24,18 @@ class _SeeApplicationsVolPageState extends State<SeeApplicationsVolPage> {
   @override
   void initState() {
     super.initState();
+    _initializeFutures();
+  }
+
+  void _initializeFutures() {
     _userDataFuture = AuthService().loadUserData();
-    // Fetch applications and opportunities data based on the authenticated user ID
     _userDataFuture!.then((userData) {
       setState(() {
         _applicationsDataFuture = DatabaseService(uid: userData.uid).getApplicationDataForUser(userData.uid);
         _opportunitiesDataFuture = DatabaseService(uid: userData.uid).getOpportunitiesData();
       });
+    }).catchError((error) {
+      print('Error loading user data: $error');
     });
   }
 
@@ -47,10 +52,10 @@ class _SeeApplicationsVolPageState extends State<SeeApplicationsVolPage> {
             return Drawer(child: Center(child: Loading()));
           } else if (snapshot.hasError) {
             return Drawer(child: Center(child: Text('Error: ${snapshot.error}')));
+          } else if (!snapshot.hasData || snapshot.data == null) {
+            return Drawer(child: Center(child: Text('No user data available')));
           } else {
-            return snapshot.data != null
-                ? MenuDrawer(userData: snapshot.data!)
-                : Drawer(child: Center(child: Text('No user data available')));
+            return MenuDrawer(userData: snapshot.data!);
           }
         },
       ),
@@ -63,6 +68,8 @@ class _SeeApplicationsVolPageState extends State<SeeApplicationsVolPage> {
               return Center(child: Loading());
             } else if (snapshot1.hasError) {
               return Center(child: Text('Error: ${snapshot1.error}'));
+            } else if (!snapshot1.hasData || snapshot1.data == null) {
+              return Center(child: Text('No user data available'));
             } else {
               final userData = snapshot1.data!;
               return FutureBuilder<List<OpportunityData>>(
@@ -72,9 +79,11 @@ class _SeeApplicationsVolPageState extends State<SeeApplicationsVolPage> {
                     return Center(child: Loading());
                   } else if (snapshot2.hasError) {
                     return Center(child: Text('Error: ${snapshot2.error}'));
+                  } else if (!snapshot2.hasData || snapshot2.data == null) {
+                    return Center(child: Text('No opportunities data available'));
                   } else {
                     final opportunities = snapshot2.data!;
-                    final userOpportunities = opportunities.where((op) => op.org_id == userData.uid).toList();
+                    final opportunitiesMap = {for (var op in opportunities) "/opportunities/${op.op_id}": op.title};
                     return FutureBuilder<List<ApplicationData>>(
                       future: _applicationsDataFuture,
                       builder: (context, snapshot3) {
@@ -82,10 +91,11 @@ class _SeeApplicationsVolPageState extends State<SeeApplicationsVolPage> {
                           return Center(child: Loading());
                         } else if (snapshot3.hasError) {
                           return Center(child: Text('Error: ${snapshot3.error}'));
+                        } else if (!snapshot3.hasData || snapshot3.data == null) {
+                          return Center(child: Text('No applications data available'));
                         } else {
                           final applications = snapshot3.data!;
-                          final filteredApplications = applications.where((app) =>
-                              userOpportunities.any((op) => op.op_id == app.op_id)).toList();
+                          final filteredApplications = applications.where((app) => app.u_id == userData.uid).toList();
                           return SingleChildScrollView(
                             child: Container(
                               color: Colors.white,
@@ -111,12 +121,11 @@ class _SeeApplicationsVolPageState extends State<SeeApplicationsVolPage> {
                                     )
                                   else
                                     ...filteredApplications.map((application) {
-                                      final opportunity = userOpportunities.firstWhere(
-                                              (op) => op.op_id == application.op_id);
+                                      final opportunityTitle = opportunitiesMap[application.op_id] ?? "Unknown Opportunity";
                                       return ApplicationContainer(
                                         ap_id: application.ap_id,
                                         op_id: application.op_id,
-                                        opportunityTitle: opportunity.title,
+                                        opportunityTitle: opportunityTitle,
                                         name: application.name,
                                         age: application.age,
                                         skills: application.skills,

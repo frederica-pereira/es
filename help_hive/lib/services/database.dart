@@ -1,10 +1,8 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-
 import '../model/opportunity_data.dart';
 import '../model/application_data.dart';
 
 class DatabaseService {
-
   final String uid;
   DatabaseService({required this.uid});
 
@@ -60,7 +58,6 @@ class DatabaseService {
           title: doc['title'],
           org_id: doc['org_id'],
           description: doc['description'],
-          // tags: List<String>.from(doc['tags']),
           startDate: (doc['dateStartTime'] as Timestamp).toDate(),
           endDate: (doc['dateEndTime'] as Timestamp).toDate(),
           location: doc['location'],
@@ -112,5 +109,18 @@ class DatabaseService {
       );
     }).toList();
   }
-  
+
+  Future<String> getOpportunityTitle(String opId) async {
+    try {
+      DocumentSnapshot doc = await opportunities.doc(opId).get();
+      if (doc.exists) {
+        return doc['title'];
+      } else {
+        throw Exception('Opportunity not found');
+      }
+    } catch (e) {
+      print('Failed to get opportunity title: $e');
+      rethrow;
+    }
+  }
 }
