@@ -1,17 +1,25 @@
 class ApplicationData{
+  String ap_id;
   bool accepted;
   int age;
   String motivation;
   String op_id;
   String skills;
+  String name;
 
   ApplicationData({
+    required this.ap_id,
     required this.accepted,
     required this.age,
     required this.motivation,
     required this.op_id,
     required this.skills,
+    required this.name
   });
+
+  String getOpportunityIdWithoutPrefix() {
+    return op_id.substring("/opportunities/".length);
+  }
 
   bool getAccepted(){
     return accepted;
@@ -31,5 +39,9 @@ class ApplicationData{
 
   String getSkills(){
     return skills;
+  }
+
+  String getName(){
+    return name;
   }
 }

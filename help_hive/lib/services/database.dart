@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 import '../model/opportunity_data.dart';
+import '../model/application_data.dart';
 
 class DatabaseService {
 
@@ -72,6 +73,26 @@ class DatabaseService {
 
   Future<void> deleteUserData() async {
     return FirebaseFirestore.instance.collection('user_data').doc(uid).delete();
+  }
+
+  Future<List<ApplicationData>> getApplicationData() async {
+    try {
+      QuerySnapshot querySnapshot = await applications.get();
+      return querySnapshot.docs.map((doc) {
+        return ApplicationData(
+          ap_id: doc.id,
+          op_id: doc['op_id'],
+          accepted: doc['accepted'],
+          age: doc['age'],
+          motivation: doc['motivation'],
+          name: doc['name'],
+          skills: doc['skills'],
+        );
+      }).toList();
+    } catch (e) {
+      print('Failed to get opportunities data: $e');
+      rethrow;
+    }
   }
   
 }
