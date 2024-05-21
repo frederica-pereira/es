@@ -123,4 +123,16 @@ class DatabaseService {
       rethrow;
     }
   }
+
+
+  Future<void> updateApplicationStatus(String ap_id, bool accepted) async {
+    try {
+      await applications.doc(ap_id).update({
+        'accepted': accepted,
+      });
+    } catch (e) {
+      print('Failed to update application status: $e');
+      rethrow;
+    }
+  }
 }
