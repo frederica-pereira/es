@@ -46,7 +46,10 @@ class _VolunteeringApplicationState extends State<VolunteeringApplication> {
         content: Text("Application posted successfully!"),
         actions: [
           TextButton(
-            onPressed: () => Navigator.pop(context),
+            onPressed: () {
+              Navigator.pop(context); // Close the dialog
+              Navigator.pop(context); // Close the application form
+            },
             child: Text("OK"),
           ),
         ],
@@ -152,7 +155,6 @@ class _VolunteeringApplicationState extends State<VolunteeringApplication> {
                       );
 
                       _showSuccessDialog();
-                      Navigator.pop(context);
                     } catch (e) {
                       print(e);
                       showDialog(
