@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:help_hive/constants.dart';
 import 'package:help_hive/services/auth.dart';
 import '../model/user_data.dart';
-import '../widgets/drawer.dart';
 import '../widgets/action_button.dart';
 import '../widgets/date_time_picker.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
