@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../constants.dart';
 import 'application_button.dart';
 
+
 class ApplicationContainer extends StatelessWidget {
   final String ap_id;
   final String op_id;
@@ -24,6 +25,7 @@ class ApplicationContainer extends StatelessWidget {
     required this.accepted,
     required this.accountType,
   });
+
 
   @override
   Widget build(BuildContext context) {
@@ -149,6 +151,7 @@ class ApplicationContainer extends StatelessWidget {
           SizedBox(height: 5,),
           Align(
             alignment: Alignment.bottomRight,
+
             child: ApplicationButton(
               ap_id: ap_id,
               accepted: accepted,

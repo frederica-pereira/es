@@ -25,9 +25,10 @@ class DatabaseService {
     }
   }
 
-  Future updateApplications(String op_id, String name, int age, String skills, String motivation, {bool accepted = false}) async {
+  Future updateApplications(String u_id, String op_id, String name, int age, String skills, String motivation, {bool accepted = false}) async {
     try {
       return await applications.add({
+        'user_id': u_id,
         'op_id': '/opportunities/' + op_id,
         'name': name,
         'age': age,
@@ -81,6 +82,7 @@ class DatabaseService {
       return querySnapshot.docs.map((doc) {
         return ApplicationData(
           ap_id: doc.id,
+          u_id: doc['u_id'],
           op_id: doc['op_id'],
           accepted: doc['accepted'],
           age: doc['age'],
