@@ -80,7 +80,7 @@ class _SeeApplicationsOrgPageState extends State<SeeApplicationsOrgPage> {
                         } else {
                           final applications = snapshot3.data!;
                           final filteredApplications = applications.where((app) =>
-                              userOpportunities.any((op) => op.op_id == app.getOpportunityIdWithoutPrefix())).toList();
+                              userOpportunities.any((op) => "/opportunities/${op.op_id}" == app.op_id)).toList();
                           return SingleChildScrollView(
                             child: Container(
                               color: Colors.white,
@@ -106,9 +106,12 @@ class _SeeApplicationsOrgPageState extends State<SeeApplicationsOrgPage> {
                                     )
                                   else
                                     ...filteredApplications.map((application) {
+                                      final opportunity = userOpportunities.firstWhere(
+                                              (op) => "/opportunities/${op.op_id}" == application.op_id);
                                       return ApplicationContainer(
                                         ap_id: application.ap_id,
                                         op_id: application.op_id,
+                                        opportunityTitle: opportunity.title, // Pass the title
                                         name: application.name,
                                         age: application.age,
                                         skills: application.skills,
