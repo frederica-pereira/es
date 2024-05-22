@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../model/user_data.dart';
 import '../pages/delete_user.dart';
+import '../pages/see_applications_vol.dart';
 import '../services/auth.dart';
 import 'action_button.dart';
 import '../pages/see_applications_org.dart';
@@ -37,8 +38,10 @@ class MenuDrawer extends StatelessWidget {
                   ListTile(
                     title: const Text('View Applications'),
                     onTap: () {
-                      // Update the state of the app.
-                      // ...
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (context) => SeeApplicationsVolPage()),
+                      );
                     },
                   ),
                 if (userData.getAccountType() == 'organization')

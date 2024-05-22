@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import '../constants.dart';
+import '../model/user_data.dart';
+import '../services/auth.dart';
+import '../services/database.dart';
 
 class ApplicationButton extends StatefulWidget {
   final String ap_id;
@@ -18,41 +21,53 @@ class ApplicationButton extends StatefulWidget {
 
 class _ApplicationButtonState extends State<ApplicationButton> {
   late bool _isAccepted;
+  late String _userId;
+  late DatabaseService _databaseService;
 
   @override
   void initState() {
     super.initState();
     _isAccepted = widget.accepted;
+    _getUserDataAndInitializeDatabaseService();
   }
 
-  void _toggleAccepted() {
+  Future<void> _getUserDataAndInitializeDatabaseService() async {
+    try {
+      UserData userData = await AuthService().loadUserData();
+      setState(() {
+        _userId = userData.uid;
+        _databaseService = DatabaseService(uid: _userId);
+      });
+    } catch (e) {
+      print('Failed to load user data: $e');
+    }
+  }
+
+  void _toggleAccepted() async{
     setState(() {
       _isAccepted = !_isAccepted;
-      // Here you would also update the accepted status in your backend or state management system
     });
+
+    try {
+      await _databaseService.updateApplicationStatus(widget.ap_id, _isAccepted);
+    } catch (e) {
+      setState(() {
+        _isAccepted = !_isAccepted;
+      });
+    }
+  }
+  Color getButtonColor() {
+    return _isAccepted ? darkGreen : primaryColor;
   }
 
   @override
   Widget build(BuildContext context) {
     String buttonText;
-    Color buttonColor;
 
     if (widget.userType == 'organization') {
-      if (_isAccepted) {
-        buttonText = "Accepted Application";
-        buttonColor = darkGreen;
-      } else {
-        buttonText = "Accept Application";
-        buttonColor = primaryColor;
-      }
+      buttonText = _isAccepted ? "Accepted Application" : "Accept Application";
     } else {
-      if (_isAccepted) {
-        buttonText = "Accepted Application";
-        buttonColor = Colors.grey;
-      } else {
-        buttonText = "Pending Application";
-        buttonColor = primaryColor;
-      }
+      buttonText = _isAccepted ? "Accepted Application" : "Pending Application";
     }
 
     return SizedBox(
@@ -60,17 +75,15 @@ class _ApplicationButtonState extends State<ApplicationButton> {
       height: 35,
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(
-          backgroundColor: buttonColor,
-          shadowColor: buttonColor,
+          backgroundColor: getButtonColor(),
+          shadowColor: getButtonColor(),
           elevation: 5,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(5),
           ),
           padding: EdgeInsets.zero,
         ),
-        onPressed: widget.userType == 'organization'
-            ? _toggleAccepted
-            : null, // Do nothing if the user is a volunteer
+        onPressed: widget.userType == 'organization' ? _toggleAccepted : null,
         child: Center(
           child: Text(
             buttonText,

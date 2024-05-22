@@ -111,7 +111,7 @@ class _SeeApplicationsOrgPageState extends State<SeeApplicationsOrgPage> {
                                       return ApplicationContainer(
                                         ap_id: application.ap_id,
                                         op_id: application.op_id,
-                                        opportunityTitle: opportunity.title, // Pass the title
+                                        opportunityTitle: opportunity.title,
                                         name: application.name,
                                         age: application.age,
                                         skills: application.skills,

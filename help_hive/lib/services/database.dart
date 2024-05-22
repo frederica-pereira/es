@@ -1,10 +1,8 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-
 import '../model/opportunity_data.dart';
 import '../model/application_data.dart';
 
 class DatabaseService {
-
   final String uid;
   DatabaseService({required this.uid});
 
@@ -25,9 +23,10 @@ class DatabaseService {
     }
   }
 
-  Future updateApplications(String op_id, String name, int age, String skills, String motivation, {bool accepted = false}) async {
+  Future updateApplications(String u_id, String op_id, String name, int age, String skills, String motivation, {bool accepted = false}) async {
     try {
       return await applications.add({
+        'u_id': u_id,
         'op_id': '/opportunities/' + op_id,
         'name': name,
         'age': age,
@@ -59,7 +58,6 @@ class DatabaseService {
           title: doc['title'],
           org_id: doc['org_id'],
           description: doc['description'],
-          // tags: List<String>.from(doc['tags']),
           startDate: (doc['dateStartTime'] as Timestamp).toDate(),
           endDate: (doc['dateEndTime'] as Timestamp).toDate(),
           location: doc['location'],
@@ -81,6 +79,7 @@ class DatabaseService {
       return querySnapshot.docs.map((doc) {
         return ApplicationData(
           ap_id: doc.id,
+          u_id: doc['u_id'],
           op_id: doc['op_id'],
           accepted: doc['accepted'],
           age: doc['age'],
@@ -94,5 +93,46 @@ class DatabaseService {
       rethrow;
     }
   }
-  
+
+  Future<List<ApplicationData>> getApplicationDataForUser(String userId) async {
+    QuerySnapshot snapshot = await applications.where('u_id', isEqualTo: userId).get();
+    return snapshot.docs.map((doc) {
+      return ApplicationData(
+        ap_id: doc.id,
+        u_id: doc['u_id'],
+        op_id: doc['op_id'],
+        accepted: doc['accepted'],
+        age: doc['age'],
+        motivation: doc['motivation'],
+        name: doc['name'],
+        skills: doc['skills'],
+      );
+    }).toList();
+  }
+
+  Future<String> getOpportunityTitle(String opId) async {
+    try {
+      DocumentSnapshot doc = await opportunities.doc(opId).get();
+      if (doc.exists) {
+        return doc['title'];
+      } else {
+        throw Exception('Opportunity not found');
+      }
+    } catch (e) {
+      print('Failed to get opportunity title: $e');
+      rethrow;
+    }
+  }
+
+
+  Future<void> updateApplicationStatus(String ap_id, bool accepted) async {
+    try {
+      await applications.doc(ap_id).update({
+        'accepted': accepted,
+      });
+    } catch (e) {
+      print('Failed to update application status: $e');
+      rethrow;
+    }
+  }
 }
