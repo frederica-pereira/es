@@ -22,18 +22,19 @@ class MenuDrawer extends StatelessWidget {
             child: ListView(
               padding: EdgeInsets.zero,
               children: [
+                SizedBox(height: 40),
                 Container(
-                  padding: EdgeInsets.all(16),
-                  color: Colors.white,
-                  child: Text(
-                    'Welcome, ${userData.name}',
-                    style: TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
+                    padding: EdgeInsets.all(16),
+                    color: Colors.white,
+                    child: Text(
+                      'Welcome, ${userData.name}',
+                      style: TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
+                    height: 120,
                   ),
-                  height: 120,
-                ),
                 if (userData.getAccountType() == 'volunteer')
                   ListTile(
                     title: const Text('View Applications'),
@@ -54,6 +55,18 @@ class MenuDrawer extends StatelessWidget {
                       );
                     },
                   ),
+                ListTile(
+                  title: const Text('Delete Account'),
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                          builder: (context) => DeleteUser(
+                              isVolunteer: userData.getAccountType() == 'volunteer')
+                      ),
+                    );
+                  },
+                ),
               ],
             ),
           ),
